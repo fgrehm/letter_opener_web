@@ -23,6 +23,20 @@ RSpec.describe LetterOpenerWeb::LettersController do
     end
   end
 
+  describe 'GET index with rendered views' do
+    render_views
+
+    before do
+      allow(LetterOpenerWeb::Letter).to receive(:search).and_return([])
+      get :index
+    end
+
+    it 'does not reference a source map, since the engine does not serve one' do
+      expect(response.body).to include('Bootstrap v')
+      expect(response.body).not_to include('sourceMappingURL')
+    end
+  end
+
   describe 'GET show' do
     let(:id)         { 'an-id' }
     let(:rich_text)  { 'rich text href="plain.html"' }
