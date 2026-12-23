@@ -4,6 +4,10 @@
 - Make dark mode color inversion optional via `LetterOpenerWeb.config.auto_dark_mode` (default: `false`).  
   This avoids double-inversion issues for email templates that already implement `prefers-color-scheme`. [#146]
 
+### Fixes
+- Remove the `sourceMappingURL` comment from the inlined Bootstrap CSS, so browsers no longer request a
+  nonexistent `bootstrap.min.css.map` (`No route matches [GET] "/bootstrap.min.css.map"`). [#124]
+
 ## [3.0.0](https://github.com/fgrehm/letter_opener_web/compare/v2.0.0...v3.0.0)
 
 ### Breaking
